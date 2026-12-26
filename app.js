@@ -1,14 +1,5 @@
 'use strict'
 const one = selector => document.querySelector(selector)
-const menu=one('.burger')
-function toggleMenu(open){
-  menu.setAttribute('aria-expanded',String(open))
-  menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기')
-  one('#nav').classList.toggle('show',open)
-}
-menu.addEventListener('click',()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true'))
-document.addEventListener('click',event=>{if(!menu.contains(event.target))toggleMenu(false)})
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}})
 document.querySelectorAll('dialog').forEach(dialog=>{
  dialog.querySelector('.close').onclick=()=>dialog.close()
  dialog.addEventListener('click',e=>{if(e.target===dialog&&e.target.tagName==='DIALOG'){
@@ -16,21 +7,35 @@ document.querySelectorAll('dialog').forEach(dialog=>{
   if(e.clientX<bounds.left||e.clientX>bounds.right||e.clientY<bounds.top||e.clientY>bounds.bottom)dialog.close()
  }})
 })
+const companyURL='https://carebridge.hockeychoi.chatgpt.site/'
 let timer
-document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=>{
- const address=button.dataset.copy==='address'
- const value=address?'https://carebridge.hockeychoi.chatgpt.site/portal':one('#request-text').innerText
+async function copyText(value,notice){
  try{
   await navigator.clipboard.writeText(value)
   clearTimeout(timer)
-  one('.toast').textContent=address?'회원사 주소를 복사했습니다.':'등록 요청 문구를 복사했습니다.'
+  one('.toast').textContent=notice
   timer=setTimeout(()=>one('.toast').textContent='',3000)
  }catch{
   one('#fallback textarea').value=value
   one('#fallback').showModal()
   one('#fallback textarea').select()
  }
+}
+document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=()=>{
+ const key=button.dataset.copy
+ if(key==='template')return copyText(one('#request-text').innerText,'등록 요청 문구를 복사했습니다.')
+ if(key==='portal')return copyText(companyURL+'portal','회원사 안내 주소를 복사했습니다.')
+ return copyText(companyURL,'케어브릿지 홈페이지 주소를 복사했습니다.')
 })
+one('[data-home-share]').onclick=async()=>{
+ if(navigator.share){
+  try{
+   await navigator.share({title:'케어브릿지 공식 홈페이지',url:companyURL})
+   return
+  }catch(err){if(err.name==='AbortError')return}
+ }
+ await copyText(companyURL,'케어브릿지 홈페이지 주소를 복사했습니다.')
+}
 const steps=document.querySelectorAll('.track button')
 steps.forEach(button=>button.addEventListener('click',()=>{
  for(const b of steps){

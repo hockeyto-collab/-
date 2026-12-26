@@ -4,6 +4,11 @@ const service='https://senior-projects.hockeychoi.chatgpt.site'
 const portal=service+'/care/portal'
 const logo='<img src="wordmark.png" alt="케어브릿지" width="2197" height="716">'
 const icons={
+ company:'<path d="M4 21V4l10-2v19M14 8h6v13M2 21h20M8 7h2M8 11h2M8 15h2M17 12h.1M17 16h.1"/>',
+ areas:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ box:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5 16.5 9.5v4"/>',
+ guide:'<rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8.5" cy="10.5" r="2.3"/><path d="M5 16c.8-3.8 6.2-3.8 7 0M15 10h4M15 14h3"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/>',
  user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
  bag:'<path d="M3.5 7.5h17l1 12a1.4 1.4 0 0 1-1.5 1.5H4a1.4 1.4 0 0 1-1.5-1.5z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/><path d="m9.5 15 1.8 1.8L15 13.1" class="accent"/>',
  quote:'<path d="M14.5 2H5A1.5 1.5 0 0 0 3.5 3.5v17A1.5 1.5 0 0 0 5 22h14a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 2v6h6M7.5 8h2.7M7.5 12.5h9M7.5 17h5"/><path class="accent" d="m15 17.4 1.3 1.3 2.1-2.5"/>',
@@ -37,7 +42,7 @@ const steps=[
  ['정산·대납','남은 금액은 얼마인가요?','구매 내역은 요청 건별로 정산합니다. 대납은 별도 장부에서 요청액과 입금액, 지급액, 보관 잔액을 확인할 수 있습니다.','advances','대납 현황 확인하기']
 ]
 const nofollow='target="_top" rel="nofollow noreferrer"'
-const roleLinks='<a class="primary" '+nofollow+' href="'+portal+'">'+icon('user')+'회원사 관리</a><a class="secondary" '+nofollow+' href="'+staff+'">'+icon('lock')+'임직원·주주 프로그램</a>'
+const roleLinks='<a class="primary" '+nofollow+' href="'+portal+'">'+icon('user')+'회원사 전용 프로그램</a><a class="secondary" '+nofollow+' href="'+staff+'">'+icon('lock')+'임직원 프로그램</a>'
 const quick='<nav class="shortcuts" aria-label="회원사 MRO 바로가기"><div class="wrap quick">'+actions.map(([ic,title,sub,view])=>'<a '+nofollow+' href="'+portal+'?view='+view+'">'+icon(ic)+'<div><strong>'+title+'</strong><p>'+sub+'</p></div></a>').join('')+'</div></nav>'
 const flow=`<section class="flow wrap" id="mro">
 <div class="flow-title"><div><p class="label">MRO</p><h2>구매대행과 대납 관리</h2></div><a class="line-link" ${nofollow} href="${portal}?view=search">${icon('search')}구매할 상품 찾기</a></div>
@@ -53,24 +58,32 @@ const register=`<section id="register"><div class="wrap reg">
 function page(member){
  const path=member?'portal':''
  const index=member?'./':''
- const title=member?'회원사 관리 | 케어브릿지':'케어브릿지 | Carebridge'
- const description=member?'MRO 구매 요청부터 견적 승인, 납품과 대납 현황까지 사업장별로 확인하세요.':'아파트 생활 케어, 플랫폼 운영 지원, 사업장 시설관리와 MRO 구매대행을 함께합니다.'
+ const title=member?'케어브릿지 | 회원사 전용 프로그램':'케어브릿지 공식 홈페이지'
+ const thumb=home+'carebridge-share-20261226.jpg'
+ const navItems=[['company','회사소개',index+'#about'],['areas','사업영역',index+'#services'],['box','MRO 구매대행','#mro'],['guide','회원사 안내','portal.html']]
+ const nav=navItems.map(([ic,text,url],i)=>`<a href="${url}" ${member&&i===3?'aria-current="page"':''}><span class="app-icon">${icon(ic)}</span><span>${text}</span></a>`).join('')
+ const description=member?'MRO 구매 요청부터 견적 승인, 납품과 대납 현황까지 사업장별로 확인하세요.':'생활 케어와 사업장 시설관리, MRO 구매대행을 소개합니다. 회원사와 임직원 전용 프로그램을 이용하세요.'
  const head=`<!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${description}"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff"><meta property="og:locale" content="ko_KR"><meta property="og:type" content="website">
 <meta property="og:site_name" content="케어브릿지"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
-<meta property="og:image" content="${home}bridge.webp"><meta property="og:image:width" content="1672"><meta property="og:image:height" content="941"><meta property="og:url" content="${home}${path}">
+<meta property="og:url" content="${home}${path}">
+<meta property="og:image" content="${thumb}"><meta property="og:image:secure_url" content="${thumb}">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="케어브릿지 로고와 파란 유리 고리">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${thumb}"><meta name="twitter:image:alt" content="케어브릿지 공식 홈페이지">
 <link rel="canonical" href="${home}${path}"><link rel="icon" href="mark.svg">
 <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="main.css"><script defer src="app.js"></script>
 </head><body><a class="skip" href="#main">본문 바로가기</a>
 <header><div class="wrap top">
 <a class="brand" href="./" aria-label="케어브릿지 홈">${logo}</a>
-<nav id="nav" aria-label="주 메뉴"><a href="${index}#about">회사소개</a><a href="${index}#services">사업영역</a><a href="#mro">MRO 구매대행</a><a href="portal.html" ${member?'aria-current="page"':''}>회원사 안내</a></nav>
-<div class="top-tools"><a href="${staff}" ${nofollow} class="staff-link">임직원·주주</a><a class="login" href="${portal}" ${nofollow}>${icon('user')}회원사 로그인</a><button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기">${icon('menu')}</button></div>
-</div></header><main id="main">`
+<nav id="nav" aria-label="주 메뉴">${nav}</nav>
+<div class="top-tools"><a href="${staff}" ${nofollow} class="staff-link">임직원 로그인</a><a class="login" href="${portal}" ${nofollow}>${icon('user')}회원사 로그인</a><button type="button" class="share-button" data-home-share aria-label="케어브릿지 홈페이지 공유" title="홈페이지 공유">${icon('share')}</button></div>
+</div></header><main id="main"><nav class="mobile-apps" aria-label="주요 메뉴">${nav}</nav>`
  const company=`<section class="hero">
  <picture aria-hidden="true"><img src="bridge.webp" fetchpriority="high" alt="" width="1672" height="941"></picture>
  <div class="wrap"><div class="hero-copy">
@@ -87,20 +100,20 @@ function page(member){
  <div><p class="label">SERVICES</p><h2>사업영역</h2>
  ${areas.map(([a,b],i)=>`<details name="area" ${!i?'open':''}><summary>${a}</summary><p>${b}</p></details>`).join('')}</div></section>
  ${flow}
- <section class="entry"><div class="wrap entry-in"><div><h2>회원사와 임직원 업무</h2><p>회원사는 구매·대납 내역을, 임직원과 주주는 CB 통합시스템과 자료실을 이용할 수 있습니다.</p></div>
+ <section class="entry"><div class="wrap entry-in"><div><h2>회원사와 임직원 업무</h2><p>회원사는 구매·대납 내역을, 임직원은 CB 통합시스템과 자료실을 이용할 수 있습니다.</p></div>
  <div class="hero-actions">${roleLinks}</div></div></section>`
  const memberHome=`<section class="welcome"><div class="wrap welcome-in"><div>
- <p class="label">CAREBRIDGE MRO</p><h1>회원사 관리</h1><p>구매 요청, 견적 승인, 납품과 대납 현황을 확인하세요.</p>
- <div class="portal-address"><span>${home}portal</span><button type="button" data-copy="address">${icon('copy')}주소 복사</button></div></div>
+ <p class="label">CAREBRIDGE MRO</p><h1>회원사 전용 프로그램</h1><p>구매 요청, 견적 승인, 납품과 대납 현황을 확인하세요.</p>
+ <div class="portal-address"><span>${home}portal</span><button type="button" data-copy="portal">${icon('copy')}주소 복사</button></div></div>
  <div class="login-info"><a class="primary" href="${portal}" ${nofollow}>${icon('lock')}회원사 로그인</a>
- <p>회원사 비밀번호를 입력하면 관리 화면이 열립니다. 실제 내역은 등록된 담당자 계정으로 확인합니다.</p>
+ <p>회원사 비밀번호로 전용 프로그램을 열 수 있습니다. 실제 내역은 등록된 담당자 계정으로 확인합니다.</p>
  <a class="line-link" href="#register">처음 이용하시나요?</a></div></div></section>
  ${quick}${flow}${register}
- <section class="wrap internal"><div><h2>임직원·주주 프로그램</h2><p>기존 비밀번호로 CB 통합시스템과 청소관리 자료실을 엽니다.</p></div>
- <a href="${staff}" class="secondary" ${nofollow}>${icon('lock')}기존 프로젝트 열기</a></section>`
+ <section class="wrap internal"><div><h2>임직원 프로그램</h2><p>기존 비밀번호로 CB 통합시스템과 청소관리 자료실을 엽니다.</p></div>
+ <a href="${staff}" class="secondary" ${nofollow}>${icon('lock')}임직원 로그인</a></section>`
  const end=`</main><footer><div class="wrap">
  <div class="foot-main"><div><strong>주식회사 케어브릿지</strong><p>대표이사 한제희 <span class="div"></span> 사업자등록번호 338-86-03982</p><p>경기도 성남시 분당구 산운로208번길 8</p></div>
- <div class="foot-links"><a href="portal.html#register">회원사 등록 안내</a><button type="button" data-copy="address">${icon('link')}회원사 주소 복사</button><a href="${staff}" ${nofollow}>임직원·주주 프로그램</a></div></div>
+ <div class="foot-links"><a href="portal.html#register">회원사 등록 안내</a><button type="button" data-copy="home">${icon('link')}홈페이지 주소 복사</button><a href="${staff}" ${nofollow}>임직원 프로그램</a></div></div>
  <div class="copy">© Carebridge Co., Ltd. All rights reserved.</div></div></footer>
  <div class="toast" role="status" aria-live="polite"></div>
  <dialog id="fallback"><h2>복사할 내용</h2><textarea readonly aria-label="복사할 내용"></textarea><button type="button" class="close primary">닫기</button></dialog>
