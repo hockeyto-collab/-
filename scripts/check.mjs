@@ -43,3 +43,7 @@ assert(script.includes("{title:'케어브릿지 | 회원사 전용 프로그램'
 const login=read('./portal.html','utf8')
 assert(!/<form|type=\"password\"/.test(login))
 assert(!login.includes('senior-projects.hockeychoi.chatgpt.site/care/portal'))
+const body=login.split('<body>')[1].replace(/<[^>]*>/g,'')
+assert(!/hockeychoi|chatgpt\.site|https?:/i.test(body))
+assert(login.includes('data-share-pdf href="https://carebridge.hockeychoi.chatgpt.site/carebridge-member.pdf"'))
+assert(login.includes('회원사 안내장 공유')&&login.includes('링크 복사')&&login.includes('링크 공유'))

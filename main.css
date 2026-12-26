@@ -157,3 +157,16 @@ dialog{max-width:92%;width:420px;border:0;border-radius:14px;padding:30px;color:
 .welcome-in>*{min-width:0}
 .portal-address span{flex-basis:100%}
 @media(max-width:700px){.welcome-in{padding-block:26px;gap:19px}.welcome-in .portal-address{margin-top:10px;gap:6px}.portal-address span{font-size:.86rem}.login-info{padding:19px}.welcome-in p:not(.label){line-height:1.48}.login-info p{margin:11px 0 6px}.welcome-in h1{margin:8px 0}.login-info .line-link{font-size:.94rem}}
+.member-share{max-width:392px;margin-top:24px}
+.invite{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border:1px solid #cbdff5;border-radius:14px;background:#fff;box-shadow:0 5px 15px #102d5610}
+.invite:hover{border-color:#3071da;box-shadow:0 5px 16px #204a7e1a}
+.invite img{width:32%;max-width:125px;height:auto;border-radius:7px}
+.invite strong,.invite small{display:block}
+.invite strong{font-size:1.07rem;font-weight:720;color:#082a59}
+.invite small{font-size:.9rem;color:#496787;margin-top:2px}
+.invite svg.ic{margin-left:auto;color:#0758c4;font-size:1.13rem}
+.member-share .portal-address{margin:6px 0 0;gap:8px}
+.member-share .portal-address button{background:transparent;border:none;padding:9px 8px;color:#1c5295;font-size:.92rem;min-height:42px}
+.member-share .portal-address button:hover{text-decoration:underline}
+@media(max-width:700px){.member-share{margin-top:15px}.member-share .portal-address{margin-top:2px}.invite{gap:11px;padding:9px 12px 9px 9px}.invite strong{font-size:1rem}.invite small{font-size:.875rem}.welcome-in{gap:13px}}
+@media(max-width:355px){.invite{gap:8px}.invite img{width:27%}.invite strong{font-size:.95rem}.invite small{font-size:.83rem}}

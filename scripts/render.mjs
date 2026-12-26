@@ -77,12 +77,12 @@ function page(member){
 <meta name="twitter:image" content="${thumb}"><meta name="twitter:image:alt" content="케어브릿지 공식 홈페이지">
 <link rel="canonical" href="${home}${path}"><link rel="icon" href="mark.svg">
 <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="main.css"><script defer src="app.js"></script>
+<link rel="stylesheet" href="main.css"><script defer src="app.js"></script>${member?'<script defer src="invitation.js"></script>':''}
 </head><body><a class="skip" href="#main">본문 바로가기</a>
 <header><div class="wrap top">
 <a class="brand" href="./" aria-label="케어브릿지 홈">${logo}</a>
 <nav id="nav" aria-label="주 메뉴">${nav}</nav>
-<div class="top-tools"><a href="${staff}" ${nofollow} class="staff-link">임직원 로그인</a><a class="login" href="${portal}" ${nofollow}>${icon('user')}회원사 로그인</a><button type="button" class="share-button" data-home-share data-page="${member?'member':'company'}" aria-label="${member?'케어브릿지 회원사 링크 공유':'케어브릿지 홈페이지 공유'}" title="링크 공유">${icon('share')}</button></div>
+<div class="top-tools"><a href="${staff}" ${nofollow} class="staff-link">임직원 로그인</a><a class="login" href="${portal}" ${nofollow}>${icon('user')}회원사 로그인</a><button type="button" class="share-button" data-home-share data-page="${member?'member':'company'}" aria-label="${member?'케어브릿지 회원사 안내장 공유':'케어브릿지 홈페이지 공유'}" title="${member?'회원사 안내장 공유':'링크 공유'}">${icon('share')}</button></div>
 </div></header><main id="main"><nav class="mobile-apps" aria-label="주요 메뉴">${nav}</nav>`
  const company=`<section class="hero">
  <picture aria-hidden="true"><img src="bridge.webp" fetchpriority="high" alt="" width="1672" height="941"></picture>
@@ -104,7 +104,9 @@ function page(member){
  <div class="hero-actions">${roleLinks}</div></div></section>`
  const memberHome=`<section class="welcome"><div class="wrap welcome-in"><div>
  <p class="label">CAREBRIDGE MRO</p><h1>회원사 전용 프로그램</h1><p>구매 요청, 견적 승인, 납품과 대납 현황을 확인하세요.</p>
- <div class="portal-address"><span>${home}portal</span><button type="button" data-copy="portal">${icon('copy')}주소 복사</button><button type="button" data-member-share>${icon('share')}회원사 링크 공유</button></div></div>
+ <div class="member-share">
+ <a data-share-pdf href="${home}carebridge-member.pdf" target="_blank" rel="noopener noreferrer" class="invite"><img src="carebridge-share-20261226.jpg" width="1200" height="630" alt=""><span><strong>회원사 안내장 공유</strong><small>로그인 버튼이 담긴 PDF</small></span>${icon('share')}</a>
+ <div class="portal-address"><button type="button" data-copy="portal">${icon('copy')}링크 복사</button><button type="button" data-member-share>${icon('link')}링크 공유</button></div></div></div>
  <div class="login-info" id="login"><a class="primary" href="${portal}" ${nofollow}>${icon('lock')}회원사 로그인</a><p>공식 페이지에서 회원사 비밀번호를 입력해 주세요.</p><a class="line-link" href="#register">담당자 등록 안내</a></div>
 
 </div></section>
