@@ -23,3 +23,17 @@ dialog{color:var(--ink);width:min(92vw,540px);border:0;border-radius:15px;paddin
 :root{--side:5vw;--header:63px}.brand{width:116px}.login{padding:9px 10px;font-size:.84rem}.top-tools{gap:5px}.hero{height:440px}.hero h1{font-size:1.9rem}.hero-copy>p:not(.eyebrow){font-size:.94rem}.hero-actions a{min-width:0;padding:12px 20px}.foot-main p{font-size:.86rem}.template{padding:14px}.ledger dt{min-width:65px}.mini-links{font-size:.89rem;gap:13px}.hero>img{object-position:86% center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.welcome .login-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(328px, .95fr);gap:6%;align-items:center}
+.welcome-text>p:not(.label){color:#344e69;line-height:1.68;font-size:1.13rem}
+.portal-address,.portal-address button,.client-signin>div{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px}
+.portal-address{margin-top:22px;font-size:1rem;letter-spacing:0;color:#3f5877}
+.portal-address button{gap:6px;color:#005cbd;font-weight:640;padding:6px 0}
+.client-signin{padding:28px 30px;background:white;border-radius:16px;box-shadow:0 6px 30px #163b6f0c;border:1px solid #d6e3ef}
+.client-signin label{display:block;font-size:1.11rem;font-weight:690;margin-bottom:12px}
+.client-signin input{font:inherit;letter-spacing:inherit;display:block;background:#fbfdff;border:1px solid #aabed5;border-radius:7px;width:100%;min-height:50px;padding:12px 14px;color:#15253b}
+.client-signin input:focus{outline:2px solid var(--blue);outline-offset:2px}
+.client-signin button{margin:12px 0 18px;width:100%}
+.client-signin>div{justify-content:space-between;color:#375577;font-size:.94rem;font-weight:570}
+.client-signin>div a:hover,.portal-address button:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.welcome .login-layout{grid-template-columns:1fr;gap:21px}.client-signin{width:100%;max-width:520px}.welcome-text>p:not(.label){font-size:1.05rem}.portal-address{margin-top:13px}}
+@media(max-width:550px){.welcome{padding:28px 0 30px}.welcome h1{margin-bottom:11px}.client-signin{padding:20px 18px}.client-signin>div{font-size:.91rem}.portal-address{font-size:.91rem;gap:4px 16px}.portal-address span{overflow-wrap:anywhere}.welcome-text>p:not(.label){font-size:1rem}.client-signin input{font-size:1rem}}

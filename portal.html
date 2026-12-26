@@ -2,11 +2,11 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>고객사 포털 | 케어브릿지</title><meta name="description" content="사업장별 구매 요청, 견적 승인과 대납 내역을 확인하세요.">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#ffffff">
 <meta property="og:locale" content="ko_KR"><meta property="og:type" content="website">
 <meta property="og:site_name" content="케어브릿지"><meta property="og:title" content="고객사 포털 | 케어브릿지"><meta property="og:description" content="사업장별 구매 요청, 견적 승인과 대납 내역을 확인하세요.">
-<meta property="og:image" content="https://carebridge.hockeychoi.chatgpt.site/hero.webp"><meta property="og:image:width" content="1672"><meta property="og:image:height" content="941"><meta property="og:url" content="https://carebridge.hockeychoi.chatgpt.site/portal.html">
-<link rel="canonical" href="https://carebridge.hockeychoi.chatgpt.site/portal.html"><link rel="icon" href="mark.svg">
+<meta property="og:image" content="https://carebridge.hockeychoi.chatgpt.site/hero.webp"><meta property="og:image:width" content="1672"><meta property="og:image:height" content="941"><meta property="og:url" content="https://carebridge.hockeychoi.chatgpt.site/portal">
+<link rel="canonical" href="https://carebridge.hockeychoi.chatgpt.site/portal"><link rel="icon" href="mark.svg">
 <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="main.css"><script defer src="app.js"></script>
 </head><body>
@@ -15,9 +15,15 @@
 <nav id="nav" aria-label="주 메뉴"><a href="./#about">회사소개</a><a href="./#services">사업영역</a><a href="portal.html" aria-current="page">고객사 포털</a><a href="./#help">이용안내</a></nav>
 <div class="top-tools"><a href="https://senior-projects.hockeychoi.chatgpt.site/care/portal" class="login"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>고객사 로그인</a><button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div></header><main id="main" class="portal">
- <section class="welcome"><div class="wrap"><p class="label">CUSTOMER PORTAL</p><h1>고객사 포털</h1>
- <p>케어브릿지와 함께 관리하는 사업장의 구매·대납 내역을 확인하세요.<br>담당자로 등록한 이메일과 같은 ChatGPT 계정으로 로그인합니다.</p>
- <div class="mini-links"><a href="#register" class="under">처음 이용하시나요?</a><button type="button" data-copy="address"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M11 6.5 14 3.6a4.6 4.6 0 0 1 6.4 6.5l-4 4a4.6 4.6 0 0 1-6.5 0M13 17.5 10 20.4a4.6 4.6 0 0 1-6.4-6.5l4-4a4.6 4.6 0 0 1 6.5 0"/></svg>포털 주소 복사</button></div></div></section>
+ <section class="welcome"><div class="wrap login-layout"><div class="welcome-text"><p class="label">CUSTOMER PORTAL</p><h1>고객사 포털</h1>
+ <p>전달받은 고객사 비밀번호로 업무 메뉴를 여세요.<br>사업장의 구매·대납 내역은 등록된 담당자만 확인할 수 있습니다.</p>
+ <div class="portal-address"><span>https://carebridge.hockeychoi.chatgpt.site/portal</span><button type="button" data-copy="address"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>주소 복사</button></div></div>
+ <form class="client-signin" id="login" method="post" target="_top" action="https://senior-projects.hockeychoi.chatgpt.site/api/customer-login" accept-charset="UTF-8">
+ <label for="client-secret">고객사 비밀번호</label>
+ <input id="client-secret" name="password" type="password" required autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" maxlength="100" placeholder="비밀번호 입력">
+ <button type="submit" class="primary">고객사 로그인</button>
+ <div><a href="#register">처음 이용하시나요?</a><a href="https://senior-projects.hockeychoi.chatgpt.site/care/portal">이미 로그인한 경우</a></div>
+ </form></div></section>
  <section class="wrap tasks" aria-label="고객사 업무">
  <article><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M3.5 7.5h17l1 12a1.4 1.4 0 0 1-1.5 1.5H4a1.4 1.4 0 0 1-1.5-1.5z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/><path d="m9.5 15 1.8 1.8L15 13.1" class="accent"/></svg><h2>MRO 구매 요청</h2><p>사업장을 선택하고 품명, 규격, 수량과 희망 납기를 알려주세요. 요청번호로 진행 상황을 확인할 수 있습니다.</p><a class="primary" href="https://senior-projects.hockeychoi.chatgpt.site/care/portal?view=requests#2">구매 요청 열기</a></article><article><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M14.5 2H5A1.5 1.5 0 0 0 3.5 3.5v17A1.5 1.5 0 0 0 5 22h14a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 2v6h6M7.5 8h2.7M7.5 12.5h9M7.5 17h5"/><path class="accent" d="m15 17.4 1.3 1.3 2.1-2.5"/></svg><h2>견적 확인</h2><p>견적서에서 품목별 단가, 부가세, 총액과 납기를 검토하세요. 조건이 다르면 수정 의견을 남길 수 있습니다.</p><a class="primary" href="https://senior-projects.hockeychoi.chatgpt.site/care/portal?view=quotes#5">견적서 열기</a></article><article><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M19 8V5a2 2 0 0 0-2.5-2L4 5.5a2 2 0 0 0-1.5 2V19A2 2 0 0 0 4.5 21H19a2 2 0 0 0 2-2V9a1.5 1.5 0 0 0-1.5-1.5h-15a1.9 1.9 0 0 1-1.8-1"/><path class="accent" d="M21 12h-5a2.5 2.5 0 0 0 0 5h5z"/><path d="M16.5 14.5h.1"/></svg><h2>대납 현황</h2><p>대납 건별로 요청액, 실제 입금액과 지급액을 대조하세요. 일부만 지급한 건은 잔액과 지급 예정일을 함께 확인할 수 있습니다.</p><a class="primary" href="https://senior-projects.hockeychoi.chatgpt.site/care/portal?view=advances#14">대납 내역 열기</a></article>
  </section>
@@ -26,7 +32,7 @@
  <dl><div><dt>미입금액</dt><dd>요청액에서 입금액을 뺀 금액</dd></div><div><dt>보관 잔액</dt><dd>입금액에서 지급액을 뺀 금액</dd></div><div><dt>미지급액</dt><dd>요청액에서 지급액을 뺀 금액</dd></div></dl></section>
  <section id="register" class="help"><div class="wrap"><div><p class="label">ACCOUNT ACCESS</p><h2>고객사 등록 안내</h2></div><div>
  <h3>담당 사업장 등록을 요청해 주세요.</h3>
- <p>아래 문구를 복사한 후 빈칸을 채워 기존에 연락하던 케어브릿지 담당자에게 보내주세요. 등록이 끝나면 담당 사업장에 한해 조회 권한이 열립니다.</p>
+ <p>견적·대납 내역을 확인하려면 아래 문구를 복사해 빈칸을 채운 후 기존에 연락하던 케어브릿지 담당자에게 보내주세요. 담당자가 권한을 등록하면 같은 이메일의 ChatGPT 계정으로 본인을 확인할 수 있습니다.</p>
  <div class="template"><p id="request-text">케어브릿지 고객사 포털 등록을 요청합니다.<br>회사명 [　]　사업장명 [　]<br>담당자 이름 [　]　로그인 이메일 [　]</p>
  <button data-copy="template" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>문구 복사</button></div>
  <p class="note">등록에 비밀번호나 계좌번호는 필요하지 않습니다.</p>

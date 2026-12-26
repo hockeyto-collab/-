@@ -20,7 +20,7 @@ document.querySelectorAll('dialog').forEach(dialog=>{
 let timer
 document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=>{
  const address=button.dataset.copy==='address'
- const value=address?new URL('portal.html',document.baseURI).href:one('#request-text').innerText
+ const value=address?'https://carebridge.hockeychoi.chatgpt.site/portal':one('#request-text').innerText
  try{
   await navigator.clipboard.writeText(value)
   clearTimeout(timer)

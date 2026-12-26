@@ -27,6 +27,7 @@ const actions=[
  ['pay','대납 현황','입금·지급 내역과 잔액','advances','대납 건별로 요청액, 실제 입금액과 지급액을 대조하세요. 일부만 지급한 건은 잔액과 지급 예정일을 함께 확인할 수 있습니다.','대납 내역 열기']
 ]
 const faqs=[
+ ['고객사 비밀번호로 어떤 업무를 볼 수 있나요?','케어브릿지에서 안내한 비밀번호를 입력하면 고객사 업무 메뉴가 열립니다. 사업장별 견적과 대납 내역은 등록한 담당자의 ChatGPT 계정으로 본인을 확인한 뒤 볼 수 있습니다.'],
  ['고객사 계정은 어떻게 등록하나요?',`기존에 연락하던 케어브릿지 담당자에게 회사명과 사업장명, 담당자 이름, 로그인에 사용할 이메일을 알려주세요. 담당자가 권한을 등록한 뒤 같은 이메일의 ChatGPT 계정으로 로그인합니다. <a href="portal.html#register">등록 요청 문구 보기</a>`],
  ['로그인했는데 사업장이 보이지 않습니다.','등록된 이메일과 로그인한 계정이 일치하는지 확인해 주세요. 맞는 계정이라면 케어브릿지 담당자에게 해당 사업장의 조회 권한을 요청하세요.'],
  ['견적을 받은 뒤 어떤 내용을 확인해야 하나요?','요청번호와 사업장명을 먼저 확인하고, 품목별 규격과 수량, 부가세를 포함한 총액, 납기와 유효기간을 살펴보세요. 조건을 바꿔야 한다면 승인 전에 수정 의견을 남겨주세요.'],
@@ -35,7 +36,7 @@ const faqs=[
 ]
 const details=(arr,group,open=false)=>arr.map(([q,a],i)=>`<details name="${group}" ${!i&&open?'open':''}><summary>${q}<span class="plus" aria-hidden="true"></span></summary><p>${a}</p></details>`).join('')
 function page(isPortal){
- const path=isPortal?'portal.html':''
+ const path=isPortal?'portal':''
  const index=isPortal?'./':''
  const title=isPortal?'고객사 포털 | 케어브릿지':'케어브릿지 | 시설관리와 MRO 구매대행'
  const desc=isPortal?'사업장별 구매 요청, 견적 승인과 대납 내역을 확인하세요.':'케어브릿지는 사업장 시설관리와 아파트 생활 서비스, MRO 구매대행과 대납 관리를 지원합니다.'
@@ -43,7 +44,7 @@ function page(isPortal){
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${desc}">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="${isPortal?'strict-origin-when-cross-origin':'no-referrer'}"><meta name="theme-color" content="#ffffff">
 <meta property="og:locale" content="ko_KR"><meta property="og:type" content="website">
 <meta property="og:site_name" content="케어브릿지"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
 <meta property="og:image" content="${home}hero.webp"><meta property="og:image:width" content="1672"><meta property="og:image:height" content="941"><meta property="og:url" content="${home}${path}">
@@ -85,9 +86,15 @@ function page(isPortal){
  <div class="faqs">${details(faqs,'faq')}</div></div></section>
  </main>`
  const work=`<main id="main" class="portal">
- <section class="welcome"><div class="wrap"><p class="label">CUSTOMER PORTAL</p><h1>고객사 포털</h1>
- <p>케어브릿지와 함께 관리하는 사업장의 구매·대납 내역을 확인하세요.<br>담당자로 등록한 이메일과 같은 ChatGPT 계정으로 로그인합니다.</p>
- <div class="mini-links"><a href="#register" class="under">처음 이용하시나요?</a><button type="button" data-copy="address">${icon('link')}포털 주소 복사</button></div></div></section>
+ <section class="welcome"><div class="wrap login-layout"><div class="welcome-text"><p class="label">CUSTOMER PORTAL</p><h1>고객사 포털</h1>
+ <p>전달받은 고객사 비밀번호로 업무 메뉴를 여세요.<br>사업장의 구매·대납 내역은 등록된 담당자만 확인할 수 있습니다.</p>
+ <div class="portal-address"><span>${home}portal</span><button type="button" data-copy="address">${icon('copy')}주소 복사</button></div></div>
+ <form class="client-signin" id="login" method="post" target="_top" action="${service}/api/customer-login" accept-charset="UTF-8">
+ <label for="client-secret">고객사 비밀번호</label>
+ <input id="client-secret" name="password" type="password" required autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" maxlength="100" placeholder="비밀번호 입력">
+ <button type="submit" class="primary">고객사 로그인</button>
+ <div><a href="#register">처음 이용하시나요?</a><a href="${portal}">이미 로그인한 경우</a></div>
+ </form></div></section>
  <section class="wrap tasks" aria-label="고객사 업무">
  ${actions.map(([ic,title,sub,view,body,button])=>`<article>${icon(ic)}<h2>${title}</h2><p>${body}</p><a class="primary" href="${portal}?view=${view}#${({requests:'2',quotes:'5',advances:'14'})[view]}">${button}</a></article>`).join('')}
  </section>
@@ -96,7 +103,7 @@ function page(isPortal){
  <dl><div><dt>미입금액</dt><dd>요청액에서 입금액을 뺀 금액</dd></div><div><dt>보관 잔액</dt><dd>입금액에서 지급액을 뺀 금액</dd></div><div><dt>미지급액</dt><dd>요청액에서 지급액을 뺀 금액</dd></div></dl></section>
  <section id="register" class="help"><div class="wrap"><div><p class="label">ACCOUNT ACCESS</p><h2>고객사 등록 안내</h2></div><div>
  <h3>담당 사업장 등록을 요청해 주세요.</h3>
- <p>아래 문구를 복사한 후 빈칸을 채워 기존에 연락하던 케어브릿지 담당자에게 보내주세요. 등록이 끝나면 담당 사업장에 한해 조회 권한이 열립니다.</p>
+ <p>견적·대납 내역을 확인하려면 아래 문구를 복사해 빈칸을 채운 후 기존에 연락하던 케어브릿지 담당자에게 보내주세요. 담당자가 권한을 등록하면 같은 이메일의 ChatGPT 계정으로 본인을 확인할 수 있습니다.</p>
  <div class="template"><p id="request-text">케어브릿지 고객사 포털 등록을 요청합니다.<br>회사명 [　]　사업장명 [　]<br>담당자 이름 [　]　로그인 이메일 [　]</p>
  <button data-copy="template" type="button">${icon('copy')}문구 복사</button></div>
  <p class="note">등록에 비밀번호나 계좌번호는 필요하지 않습니다.</p>
