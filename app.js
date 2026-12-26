@@ -9,7 +9,6 @@ function toggleMenu(open){
 menu.addEventListener('click',()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true'))
 document.addEventListener('click',event=>{if(!menu.contains(event.target))toggleMenu(false)})
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}})
-one('[data-staff]').onclick=()=>one('#staff').showModal()
 document.querySelectorAll('dialog').forEach(dialog=>{
  dialog.querySelector('.close').onclick=()=>dialog.close()
  dialog.addEventListener('click',e=>{if(e.target===dialog&&e.target.tagName==='DIALOG'){
@@ -24,7 +23,7 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=
  try{
   await navigator.clipboard.writeText(value)
   clearTimeout(timer)
-  one('.toast').textContent=address?'고객사 포털 주소를 복사했습니다.':'등록 요청 문구를 복사했습니다.'
+  one('.toast').textContent=address?'회원사 주소를 복사했습니다.':'등록 요청 문구를 복사했습니다.'
   timer=setTimeout(()=>one('.toast').textContent='',3000)
  }catch{
   one('#fallback textarea').value=value
@@ -32,3 +31,10 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=
   one('#fallback textarea').select()
  }
 })
+const steps=document.querySelectorAll('.track button')
+steps.forEach(button=>button.addEventListener('click',()=>{
+ for(const b of steps){
+  b.setAttribute('aria-pressed', String(b===button))
+  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==button
+ }
+}))

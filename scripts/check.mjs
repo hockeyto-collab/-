@@ -1,19 +1,21 @@
 import {readFileSync as read,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
+const app='https://senior-projects.hockeychoi.chatgpt.site'
 for (const file of ['index.html','portal.html']){
  const html=read('./'+file,'utf8')
- assert(!/@gmail|010-\d|<iframe|admin@|localhost|\.invalid/.test(html))
- if(file==='portal.html'){
-  assert.equal((html.match(/<form /g)||[]).length,1)
-  assert.equal((html.match(/<input /g)||[]).length,1)
-  assert(html.includes('method="post" target="_top" action="https://senior-projects.hockeychoi.chatgpt.site/api/customer-login"'))
-  assert(html.includes('name="password" type="password" required'))
-  assert(html.includes('content="strict-origin-when-cross-origin"'))
-  assert(!/<input[^>]*value=/.test(html))
- }else assert(!/<form|<input/.test(html))
- for(const key of ['?view=requests#2','?view=quotes#5','?view=advances#14','/care/mro#13','/care/cb','/care/mro#14','?project=care'])assert(html.includes(key),key)
+ assert(!/최학희|시니어라이프|@gmail|010-\d|<iframe|<input|<form|admin@|localhost|\.invalid/.test(html))
+ for(const key of ['?view=requests','?view=quotes','?view=advances','?view=search','임직원·주주 프로그램','회원사 로그인'])assert(html.includes(key),key)
+ const lead=html.split('<nav class="shortcuts"')[0]
+ for (const url of [app+'/?project=care',app+'/care/portal'])assert(lead.includes('href="'+url+'"'),url)
+ assert.equal((html.match(/data-index=/g)||[]).length,5)
+ assert.equal((html.match(/class="step"/g)||[]).length,5)
  for(const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
-  if(ref.startsWith('https://')){assert(['carebridge.hockeychoi.chatgpt.site','senior-projects.hockeychoi.chatgpt.site'].includes(new URL(ref).hostname));continue}
+  if(ref.startsWith('https://')){
+   const dest=new URL(ref)
+   assert(['carebridge.hockeychoi.chatgpt.site','senior-projects.hockeychoi.chatgpt.site'].includes(dest.hostname))
+   if(dest.origin===app)assert(['/?project=care','/care/portal','/care/portal?view=quotes','/care/portal?view=requests','/care/portal?view=advances','/care/portal?view=search'].includes(dest.pathname+dest.search))
+   continue
+  }
   const [page,anchor]=ref.split('#')
   const filename=page==='./'?'index.html':page||file
   assert(existsSync('./'+filename),filename)
@@ -21,4 +23,4 @@ for (const file of ['index.html','portal.html']){
  }
 }
 assert(!/localStorage|sessionStorage|fetch\(/.test(read('./app.js','utf8')))
-console.log('Verified local destinations, linked workspaces, asset references and client isolation')
+console.log('Company and member entry, original project link, purchase workflow and assets checked')
