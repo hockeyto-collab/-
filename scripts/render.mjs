@@ -106,7 +106,7 @@ function page(member){
  <p class="label">CAREBRIDGE MRO</p><h1>회원사 전용 프로그램</h1><p>구매 요청, 견적 승인, 납품과 대납 현황을 확인하세요.</p>
  <div class="member-share">
  <a data-share-pdf href="${home}carebridge-member.pdf" target="_blank" rel="noopener noreferrer" class="invite"><img src="carebridge-share-20261226.jpg" width="1200" height="630" alt=""><span><strong>회원사 안내장 공유</strong><small>로그인 버튼이 담긴 PDF</small></span>${icon('share')}</a>
- <div class="portal-address"><button type="button" data-copy="portal">${icon('copy')}링크 복사</button><button type="button" data-member-share>${icon('link')}링크 공유</button></div></div></div>
+ <div class="portal-address"><a class="thumbnail-share" data-share-thumbnail href="${home}carebridge-thumbnail.pdf" target="_blank" rel="noopener noreferrer">${icon('share')}썸네일 공유</a><button type="button" data-copy="portal">${icon('copy')}링크 복사</button><button type="button" data-member-share>${icon('link')}링크 공유</button></div></div></div>
  <div class="login-info" id="login"><a class="primary" href="${portal}" ${nofollow}>${icon('lock')}회원사 로그인</a><p>공식 페이지에서 회원사 비밀번호를 입력해 주세요.</p><a class="line-link" href="#register">담당자 등록 안내</a></div>
 
 </div></section>

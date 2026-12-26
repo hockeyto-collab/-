@@ -47,3 +47,7 @@ const body=login.split('<body>')[1].replace(/<[^>]*>/g,'')
 assert(!/hockeychoi|chatgpt\.site|https?:/i.test(body))
 assert(login.includes('data-share-pdf href="https://carebridge.hockeychoi.chatgpt.site/carebridge-member.pdf"'))
 assert(login.includes('회원사 안내장 공유')&&login.includes('링크 복사')&&login.includes('링크 공유'))
+const card=read('card.html','utf8').split('<body>')[1].split('</body>')[0]
+assert.equal(card.replace(/<[^>]+>/g,'').trim(),'')
+assert(card.includes('href="https://carebridge.hockeychoi.chatgpt.site/portal"'))
+assert(login.includes('data-share-thumbnail href="https://carebridge.hockeychoi.chatgpt.site/carebridge-thumbnail.pdf"'))

@@ -170,3 +170,8 @@ dialog{max-width:92%;width:420px;border:0;border-radius:14px;padding:30px;color:
 .member-share .portal-address button:hover{text-decoration:underline}
 @media(max-width:700px){.member-share{margin-top:15px}.member-share .portal-address{margin-top:2px}.invite{gap:11px;padding:9px 12px 9px 9px}.invite strong{font-size:1rem}.invite small{font-size:.875rem}.welcome-in{gap:13px}}
 @media(max-width:355px){.invite{gap:8px}.invite img{width:27%}.invite strong{font-size:.95rem}.invite small{font-size:.83rem}}
+.member-share .portal-address{gap:4px}
+.thumbnail-share{display:inline-flex;align-items:center;min-height:42px;padding:9px 8px;color:#1c5295;font-weight:630;gap:6px;font-size:.92rem;white-space:nowrap}
+.thumbnail-share:hover{text-decoration:underline}
+@media(max-width:390px){.welcome-in .member-share .portal-address{gap:0;justify-content:space-between}.member-share .portal-address button,.thumbnail-share{padding-inline:4px;gap:4px;font-size:.875rem}}
+@media(max-width:335px){.member-share .portal-address .ic{display:none}}
