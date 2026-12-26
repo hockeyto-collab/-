@@ -146,3 +146,14 @@ dialog{max-width:92%;width:420px;border:0;border-radius:14px;padding:30px;color:
  .hero-actions a{font-size:.94rem;padding-inline:11px;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.login-info label{display:block;font-size:1.1rem;font-weight:700}
+.login-info .primary{width:100%;justify-content:center;min-height:50px}
+.code-box{display:flex;align-items:center;gap:4px;border-radius:9px;border:1px solid #b9cce0;background:#fafdff;margin:10px 0 14px;padding:0 6px 0 14px}
+.code-box:focus-within{outline:2px solid #0066dd;border-color:transparent}
+.code-box input{border:none;outline:none;background:none;min-height:50px;font:inherit;font-size:1.05rem;flex:1;min-width:0;color:var(--ink)}
+.code-box button{font-size:.93rem;font-weight:600;padding:10px 9px;color:#235693}
+.entry-error{color:#a12021;font-weight:560;margin:0 0 14px}
+.login-info p{font-size:.96rem;line-height:1.6}
+.welcome-in>*{min-width:0}
+.portal-address span{flex-basis:100%}
+@media(max-width:700px){.welcome-in{padding-block:26px;gap:19px}.welcome-in .portal-address{margin-top:10px;gap:6px}.portal-address span{font-size:.86rem}.login-info{padding:19px}.welcome-in p:not(.label){line-height:1.48}.login-info p{margin:11px 0 6px}.welcome-in h1{margin:8px 0}.login-info .line-link{font-size:.94rem}}

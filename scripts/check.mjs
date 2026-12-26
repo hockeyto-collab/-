@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 const app='https://senior-projects.hockeychoi.chatgpt.site'
 for (const file of ['index.html','portal.html']){
  const html=read('./'+file,'utf8')
- assert(!/최학희|시니어라이프|@gmail|010-\d|<iframe|<input|<form|admin@|localhost|\.invalid/.test(html))
+ assert(!/최학희|시니어라이프|@gmail|010-\d|<iframe|admin@|localhost|\.invalid/.test(html))
  for(const key of ['?view=requests','?view=quotes','?view=advances','?view=search','임직원 프로그램','회원사 전용 프로그램','임직원 로그인','회원사 로그인'])assert(html.includes(key),key)
  assert(!/주주|회원사 관리|github|vercel|data-staff/i.test(html))
  const brandURL='https://carebridge.hockeychoi.chatgpt.site/'
@@ -16,20 +16,21 @@ for (const file of ['index.html','portal.html']){
  for(const label of ['회사소개','사업영역','MRO 구매대행','회원사 안내'])assert(menu.includes(label))
  assert(html.includes('data-home-share')&&html.includes('data-copy="home"'))
  const lead=html.split('<nav class="shortcuts"')[0]
- for (const url of [app+'/?project=care',app+'/care/portal'])assert(lead.includes('href="'+url+'"'),url)
+ for (const url of [app+'/?project=care',brandURL+'portal'])assert(lead.includes('href="'+url+'"'),url)
  assert.equal((html.match(/data-index=/g)||[]).length,5)
  assert.equal((html.match(/class="step"/g)||[]).length,5)
  for(const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
   if(ref.startsWith('https://')){
    const dest=new URL(ref)
    assert(['carebridge.hockeychoi.chatgpt.site','senior-projects.hockeychoi.chatgpt.site'].includes(dest.hostname))
-   if(dest.origin===app)assert(['/?project=care','/care/portal','/care/portal?view=quotes','/care/portal?view=requests','/care/portal?view=advances','/care/portal?view=search'].includes(dest.pathname+dest.search))
+   if(dest.origin===app)assert.equal(dest.pathname+dest.search,'/?project=care')
    continue
   }
   const [page,anchor]=ref.split('#')
   const filename=page==='./'?'index.html':page||file
-  assert(existsSync('./'+filename),filename)
-  if(anchor)assert(read('./'+filename,'utf8').includes('id="'+anchor+'"'),ref)
+  const dir=filename.endsWith('.html')?'./':'./'
+  assert(existsSync(dir+filename),filename)
+  if(anchor)assert(read(dir+filename,'utf8').includes('id="'+anchor+'"'),ref)
  }
 }
 assert(!/localStorage|sessionStorage|fetch\(/.test(read('./app.js','utf8')))
@@ -38,4 +39,7 @@ console.log('Company and member entry, original project link, purchase workflow 
 assert(existsSync('./carebridge-share-20261226.jpg'))
 const script=read('./app.js','utf8')
 assert(script.includes("const companyURL='https://carebridge.hockeychoi.chatgpt.site/'"))
-assert(script.includes("navigator.share({title:'케어브릿지 공식 홈페이지',url:companyURL})"))
+assert(script.includes("{title:'케어브릿지 | 회원사 전용 프로그램',url:companyURL+'portal'}"))
+const login=read('./portal.html','utf8')
+assert(!/<form|type=\"password\"/.test(login))
+assert(!login.includes('senior-projects.hockeychoi.chatgpt.site/care/portal'))

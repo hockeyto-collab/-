@@ -27,14 +27,14 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=()=>{
  if(key==='portal')return copyText(companyURL+'portal','회원사 안내 주소를 복사했습니다.')
  return copyText(companyURL,'케어브릿지 홈페이지 주소를 복사했습니다.')
 })
-one('[data-home-share]').onclick=async()=>{
+async function shareLink(member){
  if(navigator.share){
   try{
-   await navigator.share({title:'케어브릿지 공식 홈페이지',url:companyURL})
+   await navigator.share(member?{title:'케어브릿지 | 회원사 전용 프로그램',url:companyURL+'portal'}:{title:'케어브릿지 공식 홈페이지',url:companyURL})
    return
   }catch(err){if(err.name==='AbortError')return}
  }
- await copyText(companyURL,'케어브릿지 홈페이지 주소를 복사했습니다.')
+ await copyText(member?companyURL+'portal':companyURL,member?'회원사 로그인 주소를 복사했습니다.':'케어브릿지 홈페이지 주소를 복사했습니다.')
 }
 const steps=document.querySelectorAll('.track button')
 steps.forEach(button=>button.addEventListener('click',()=>{
@@ -43,3 +43,5 @@ steps.forEach(button=>button.addEventListener('click',()=>{
   document.getElementById(b.getAttribute('aria-controls')).hidden=b!==button
  }
 }))
+one('[data-home-share]').onclick=e=>shareLink(e.currentTarget.dataset.page==='member')
+if(one('[data-member-share]'))one('[data-member-share]').onclick=()=>shareLink(true)
